@@ -3,15 +3,15 @@ import { Footer } from "@/components/footer";
 import { ForSection } from "@/components/for-section";
 import { HeroAnimation } from "@/components/hero-animation";
 import { Navbar } from "@/components/navbar";
-import { ResearchCircleSlider } from "@/components/research-circle-slider";
+import { ResearchSection } from "@/components/research-section";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col bg-zinc-50 font-sans dark:bg-black">
-      <section className="relative mx-auto flex min-h-screen w-[92%] flex-col sm:w-[85%] lg:h-screen lg:w-[70%]">
-        <Navbar className="w-full max-w-none sm:w-full" />
+      <Navbar className="w-[92%] max-w-none sm:w-[85%] lg:w-[70%]" />
+      <section className="relative mx-auto flex min-h-[calc(100vh-4.625rem)] w-[92%] flex-col sm:w-[85%] lg:h-[calc(100vh-4.625rem)] lg:w-[70%]">
         <main className="relative z-10 flex min-h-0 w-full flex-1 flex-col gap-6 px-4 pt-8 pb-6 sm:gap-8 sm:px-6 sm:pt-10 sm:pb-8">
           <div className="grid w-full grid-cols-1 items-start gap-4 md:grid-cols-12 md:items-end md:gap-12">
             <h1 className="text-left text-3xl leading-tight font-semibold tracking-tight text-foreground uppercase sm:text-4xl lg:text-5xl md:col-span-8">
@@ -50,7 +50,7 @@ export default function Home() {
         </main>
       </section>
       <ForSection className="mx-auto w-[92%] sm:w-[85%] lg:w-[70%]" />
-      <ResearchCircleSlider />
+      <ResearchSection className="mx-auto w-[96%] sm:w-[92%] lg:w-[86%]" />
       <Footer className="mx-auto w-[92%] sm:w-[85%] lg:w-[70%]" />
     </div>
   );
