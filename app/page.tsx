@@ -45,10 +45,10 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <div className="flex min-h-0 w-full flex-1 items-stretch gap-3 sm:gap-5">
+            <div className="flex min-h-0 w-full flex-1 items-stretch gap-4 sm:gap-6">
               <HeroAnimation className="relative min-h-[340px] min-w-0 flex-1 overflow-hidden bg-shader-bg lg:min-h-[240px]" />
               <div className="flex shrink-0 items-center justify-center">
-                <span className="font-mono text-xs font-medium tracking-[0.28em] text-muted-foreground uppercase [writing-mode:vertical-rl] sm:text-sm">
+                <span className="font-heading text-xl font-semibold tracking-[0.12em] whitespace-nowrap text-foreground uppercase [writing-mode:vertical-rl] sm:text-2xl xl:text-3xl">
                   Connecting Neurons
                 </span>
               </div>
