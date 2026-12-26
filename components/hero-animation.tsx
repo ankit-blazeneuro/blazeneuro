@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef } from "react";
 import { useTheme } from "next-themes";
+import { computeHeroCutoutMetrics } from "@/lib/hero-geometry";
 
 interface BinaryDigit {
   px: number;
@@ -48,25 +49,19 @@ function createSeededRng(seed: number): () => number {
 }
 
 function buildCutoutGeometry(w: number, h: number): CutoutGeometry {
-  const cornerR = Math.max(22, Math.min(w * 0.045, h * 0.075, 38));
-  const s = cornerR / 38;
-  const tabW = Math.max(cornerR * 2 + Math.round(16 * s), w * 0.33);
-  const tabDrop = Math.max(16, Math.round(48 * s));
-  const uNotchR = Math.max(5, Math.round(12 * s));
-  const shelfFilletR = Math.max(10, Math.round(22 * s));
-  const uNotchExtra = Math.max(4, Math.round(8 * s));
-  const notchCy = h * 0.728;
-  const sideNotchR = Math.max(6, Math.round(14 * s));
-  const sideFilletR = Math.max(10, Math.round(24 * s));
-  const sideFlat = Math.max(2, Math.round(8 * s));
-
-  const canRenderFullShape =
-    w >= 240 &&
-    h >= 160 &&
-    tabW > cornerR * 2 &&
-    tabW + uNotchR * 2 + shelfFilletR + cornerR < w &&
-    notchCy - sideNotchR - sideFilletR > tabDrop + cornerR &&
-    notchCy + sideNotchR + sideFilletR < h - cornerR;
+  const {
+    cornerR,
+    tabW,
+    tabDrop,
+    uNotchR,
+    shelfFilletR,
+    uNotchTopY,
+    notchCy,
+    sideNotchR,
+    sideFilletR,
+    sideFlat,
+    canRenderFullShape,
+  } = computeHeroCutoutMetrics(w, h);
 
   if (!canRenderFullShape) {
     const r = Math.min(cornerR, w * 0.12, h * 0.15);
@@ -93,7 +88,6 @@ function buildCutoutGeometry(w: number, h: number): CutoutGeometry {
 
   const uLeftX = tabW;
   const uRightX = tabW + uNotchR * 2;
-  const uNotchTopY = tabDrop + shelfFilletR + uNotchExtra;
   const notchTopY = notchCy - sideNotchR;
   const notchBottomY = notchCy + sideNotchR;
   const notchEntryY = notchTopY - sideFilletR;

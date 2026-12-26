@@ -3,6 +3,7 @@ import { Footer } from "@/components/footer";
 import { ForSection } from "@/components/for-section";
 import { HeroAnimation } from "@/components/hero-animation";
 import { Navbar } from "@/components/navbar";
+import { PoweredBySection } from "@/components/powered-by-section";
 import { ResearchSection } from "@/components/research-section";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -57,7 +58,8 @@ export default function Home() {
         </main>
       </section>
       <ForSection className="mx-auto w-[92%] sm:w-[85%] lg:w-[70%]" />
-      <ResearchSection className="mx-auto w-[96%] sm:w-[92%] lg:w-[86%]" />
+      <PoweredBySection className="mx-auto w-[92%] sm:w-[85%] lg:w-[70%]" />
+      <ResearchSection className="mx-auto w-[92%] sm:w-[85%] lg:w-[70%]" />
       <Footer className="mx-auto w-[92%] sm:w-[85%] lg:w-[70%]" />
     </div>
   );

@@ -5,10 +5,10 @@ import { Rocket2Icon } from "@solar-icons/react/line-duotone/rocket-2";
 import { cn } from "@/lib/utils";
 
 const SPLIT_BOX_COLORS = [
-  "bg-[#E8F4FA]",
-  "bg-[#F3EAFF]",
-  "bg-[#FCE8F3]",
-  "bg-[#E8F7EE]",
+  "bg-[#F0F0F0]",
+  "bg-[#D9D9D9]",
+  "bg-[#BDBDBD]",
+  "bg-[#2E2E2E]",
 ] as const;
 
 interface AudienceCardProps {
@@ -74,7 +74,7 @@ export function ForSection({ className }: { className?: string }) {
               icon={<AtomIcon size={24} />}
               title="Researchers"
               description="Model sparse graphs, run reproducible studies, and inspect signal behavior cleanly."
-              className="bg-[#FFF7D2] sm:translate-x-10 lg:translate-x-16"
+              className="bg-[#EFEFEF] sm:translate-x-10 lg:translate-x-16"
             />
             <div className="min-h-44 sm:min-h-52">
               <svg
@@ -85,7 +85,7 @@ export function ForSection({ className }: { className?: string }) {
               >
                 <path
                   d="M 135 207.5 L 291 207.5 A 28 28 0 0 0 319 179.5 L 319 28.5 A 28 28 0 0 0 271.53 8.38 L 115.53 159.38 A 28 28 0 0 0 135 207.5 Z"
-                  className="fill-[#E3F5EC] dark:fill-card"
+                  className="fill-[#242424] dark:fill-card"
                 />
               </svg>
             </div>
@@ -105,7 +105,7 @@ export function ForSection({ className }: { className?: string }) {
             icon={<CpuBoltIcon size={24} />}
             title="Engineers"
             description="Ship deterministic inference pipelines with low-latency routing and compact footprints."
-            className="bg-[#FFEBE0]"
+            className="bg-[#E5E5E5]"
           />
           <div className="min-h-44 sm:min-h-52">
             <svg
@@ -116,7 +116,7 @@ export function ForSection({ className }: { className?: string }) {
             >
               <path
                 d="M 25 207 L 215 207 A 24 24 0 0 0 239 183 L 239 25 A 24 24 0 0 0 215 1 L 196 1 C 172 1 166 54 138 56 C 114 58 102 36 86 38 C 68 40 58 1 36 1 L 25 1 A 24 24 0 0 0 1 25 L 1 183 A 24 24 0 0 0 25 207 Z"
-                className="fill-[#F2E8FF] dark:fill-card"
+                className="fill-[#D1D1D1] dark:fill-card"
               />
             </svg>
           </div>
@@ -124,7 +124,7 @@ export function ForSection({ className }: { className?: string }) {
             icon={<Rocket2Icon size={24} />}
             title="Visionaries"
             description="Turn complex sensory and spatial data into adaptive intelligence at scale."
-            className="bg-[#E0EBFE]"
+            className="bg-[#DCDCDC]"
           />
         </div>
       </div>
