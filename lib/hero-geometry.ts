@@ -31,7 +31,11 @@ export function computeHeroCutoutMetrics(
   const sideFilletR = Math.max(10, Math.round(24 * s));
   const sideFlat = Math.max(2, Math.round(8 * s));
 
+  const isMobileViewport =
+    typeof window !== "undefined" && window.innerWidth < 640;
+
   const canRenderFullShape =
+    !isMobileViewport &&
     w >= 240 &&
     h >= 160 &&
     tabW > cornerR * 2 &&

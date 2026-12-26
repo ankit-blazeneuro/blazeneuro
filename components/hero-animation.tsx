@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef } from "react";
 import { useTheme } from "next-themes";
 import { computeHeroCutoutMetrics } from "@/lib/hero-geometry";
+import { cn } from "@/lib/utils";
 
 interface BinaryDigit {
   px: number;
@@ -21,6 +22,7 @@ interface BinaryDigit {
 
 interface CutoutGeometry {
   path: string;
+  isFullShape: boolean;
   tabW: number;
   tabDrop: number;
   sideInset: number;
@@ -64,20 +66,9 @@ function buildCutoutGeometry(w: number, h: number): CutoutGeometry {
   } = computeHeroCutoutMetrics(w, h);
 
   if (!canRenderFullShape) {
-    const r = Math.min(cornerR, w * 0.12, h * 0.15);
-    const path = [
-      `M 0 ${r}`,
-      `A ${r} ${r} 0 0 1 ${r} 0`,
-      `L ${w - r} 0`,
-      `A ${r} ${r} 0 0 1 ${w} ${r}`,
-      `L ${w} ${h - r}`,
-      `A ${r} ${r} 0 0 1 ${w - r} ${h}`,
-      `L ${r} ${h}`,
-      `A ${r} ${r} 0 0 1 0 ${h - r}`,
-      "Z",
-    ].join(" ");
     return {
-      path,
+      path: `M 0 0 L ${w} 0 L ${w} ${h} L 0 ${h} Z`,
+      isFullShape: false,
       tabW: w,
       tabDrop: 0,
       sideInset: 0,
@@ -130,6 +121,7 @@ function buildCutoutGeometry(w: number, h: number): CutoutGeometry {
 
   return {
     path,
+    isFullShape: true,
     tabW,
     tabDrop,
     sideInset,
@@ -286,6 +278,7 @@ export function HeroAnimation({ className }: { className?: string }) {
     let width = 0;
     let height = 0;
     let dpr = 1;
+    let lastFullShape: boolean | null = null;
     let digits: BinaryDigit[] = [];
     let currentFg = "";
     let bgColor = isDarkRef.current ? "#0A0A0A" : "#000000";
@@ -309,18 +302,25 @@ export function HeroAnimation({ className }: { className?: string }) {
       if (nextWidth === 0 || nextHeight === 0) return false;
 
       const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (nextWidth === width && nextHeight === height && nextDpr === dpr) {
+      const geometry = buildCutoutGeometry(nextWidth, nextHeight);
+      if (
+        nextWidth === width &&
+        nextHeight === height &&
+        nextDpr === dpr &&
+        geometry.isFullShape === lastFullShape
+      ) {
         return false;
       }
 
       dpr = nextDpr;
       width = nextWidth;
       height = nextHeight;
+      lastFullShape = geometry.isFullShape;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
 
-      const geometry = buildCutoutGeometry(width, height);
       pathRef.current?.setAttribute("d", geometry.path);
+
       digits = buildBinaryClusters(
         width,
         height,
@@ -428,12 +428,15 @@ export function HeroAnimation({ className }: { className?: string }) {
 
     drawAllRef.current = drawAll;
 
-    const resizeObserver = new ResizeObserver(() => {
+    const handleResize = () => {
       if (updateLayout()) {
         drawAll();
       }
-    });
+    };
+
+    const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
+    window.addEventListener("resize", handleResize, { passive: true });
 
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
@@ -494,6 +497,7 @@ export function HeroAnimation({ className }: { className?: string }) {
       drawAllRef.current = null;
       stopLoop();
       resizeObserver.disconnect();
+      window.removeEventListener("resize", handleResize);
       intersectionObserver.disconnect();
       themeObserver.disconnect();
       document.removeEventListener("visibilitychange", handleVisibility);
@@ -506,7 +510,7 @@ export function HeroAnimation({ className }: { className?: string }) {
       ref={containerRef}
       role="img"
       aria-label="Animated monochromatic binary digits matrix"
-      className={className}
+      className={cn("hero-shader-box", className)}
       style={{ clipPath: `url(#${clipId})` }}
     >
       <svg className="pointer-events-none absolute size-0" aria-hidden="true">
@@ -516,7 +520,11 @@ export function HeroAnimation({ className }: { className?: string }) {
           </clipPath>
         </defs>
       </svg>
-      <canvas ref={canvasRef} className="block size-full" aria-hidden="true" />
+      <canvas
+        ref={canvasRef}
+        className="pointer-events-none absolute inset-0 block size-full"
+        aria-hidden="true"
+      />
     </div>
   );
 }

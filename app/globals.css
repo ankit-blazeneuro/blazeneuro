@@ -140,3 +140,10 @@
     @apply font-heading;
   }
 }
+
+@media (max-width: 639px) {
+  .hero-shader-box {
+    clip-path: none !important;
+    border-radius: 14px;
+  }
+}

@@ -14,8 +14,12 @@ export interface AnimatedBeamProps {
   fromRef: RefObject<Element | null>;
   /** The ref of the element to which the beam should end. */
   toRef: RefObject<Element | null>;
-  /** Path geometry mode: smooth quadratic curve or 90-degree rounded PCB circuit trace. */
-  shape?: "curve" | "circuit";
+  /** Path geometry mode: quadratic curve, vertical-exit PCB trace, or side-pin hug-and-split PCB trace. */
+  shape?: "curve" | "circuit" | "side-circuit";
+  /** Corridor distance in px above endY where horizontal PCB routing sits. */
+  corridorOffset?: number;
+  /** Horizontal exit offset in px beside a side pin before dropping into the bottom corridor. */
+  sideClearance?: number;
   /** The curvature of the beam. */
   curvature?: number;
   /** Whether the beam should be reversed. */
@@ -65,6 +69,8 @@ export function AnimatedBeam({
   fromRef,
   toRef,
   shape = "curve",
+  corridorOffset = 28,
+  sideClearance = 16,
   curvature = 0,
   reverse = false,
   duration = 5,
@@ -113,24 +119,49 @@ export function AnimatedBeam({
         rectB.top - containerRect.top + rectB.height / 2 + endYOffset;
 
       let pathD: string;
-      if (shape === "circuit") {
+      if (shape === "side-circuit") {
+        const dx = endX - startX;
+        const dirX = Math.sign(dx) || 1;
+        const hugX = startX + dirX * Math.abs(sideClearance);
+        const turnY = Math.max(startY + 12, endY - corridorOffset);
+        const diag = Math.min(7, Math.abs(sideClearance) * 0.45, Math.abs(endX - hugX) * 0.35);
+        pathD = [
+          `M ${startX},${startY}`,
+          `H ${hugX - dirX * diag}`,
+          `L ${hugX},${startY + diag}`,
+          `V ${turnY - diag}`,
+          `L ${hugX + dirX * diag},${turnY}`,
+          `H ${endX - dirX * diag}`,
+          `L ${endX},${turnY + diag}`,
+          `V ${endY}`,
+        ].join(" ");
+      } else if (shape === "circuit") {
         const dx = endX - startX;
         const dy = endY - startY;
-        if (Math.abs(dx) < 28) {
-          const y1 = startY + dy * 0.16;
-          const y2 = startY + dy * 0.45;
-          const y3 = startY + dy * 0.7;
-          pathD = `M ${startX},${startY} V ${y1} C ${startX},${y2} ${endX},${y2} ${endX},${y3} V ${endY}`;
-        } else {
-          const midY = startY + Math.max(14, dy * 0.36);
-          const dir = Math.sign(dx);
-          const r = Math.min(10, Math.abs(dx) * 0.4, Math.abs(endY - midY) * 0.45);
+        const absDx = Math.abs(dx);
+        const dir = Math.sign(dx);
+
+        if (absDx < 2) {
+          pathD = `M ${startX},${startY} V ${endY}`;
+        } else if (absDx <= Math.max(0, dy - 12)) {
+          // Compact 45-degree PCB dog-leg for nearby pins
+          const y1 = Math.max(startY + 4, startY + (dy - absDx) * 0.45);
           pathD = [
             `M ${startX},${startY}`,
-            `V ${midY - r}`,
-            `Q ${startX},${midY} ${startX + dir * r},${midY}`,
-            `H ${endX - dir * r}`,
-            `Q ${endX},${midY} ${endX},${midY + r}`,
+            `V ${y1}`,
+            `L ${endX},${y1 + absDx}`,
+            `V ${endY}`,
+          ].join(" ");
+        } else {
+          // 45-degree chamfered PCB trace positioned at exact corridorOffset above endY
+          const diag = Math.min(7, Math.max(4, (dy - 12) * 0.2), absDx * 0.3);
+          const turnY = Math.max(startY + diag + 4, Math.min(endY - diag - 4, endY - corridorOffset));
+          pathD = [
+            `M ${startX},${startY}`,
+            `V ${turnY - diag}`,
+            `L ${startX + dir * diag},${turnY}`,
+            `H ${endX - dir * diag}`,
+            `L ${endX},${turnY + diag}`,
             `V ${endY}`,
           ].join(" ");
         }
@@ -148,16 +179,20 @@ export function AnimatedBeam({
     if (containerRef.current) {
       resizeObserver.observe(containerRef.current);
     }
+    window.addEventListener("resize", updatePath, { passive: true });
 
     return () => {
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
+      window.removeEventListener("resize", updatePath);
     };
   }, [
     containerRef,
     fromRef,
     toRef,
     shape,
+    corridorOffset,
+    sideClearance,
     curvature,
     startXOffset,
     startYOffset,
@@ -186,6 +221,8 @@ export function AnimatedBeam({
     y2: p1y,
   };
 
+  const isCircuit = shape === "circuit" || shape === "side-circuit";
+
   return (
     <svg
       aria-hidden="true"
@@ -204,15 +241,37 @@ export function AnimatedBeam({
         stroke={pathColor}
         strokeWidth={pathWidth}
         strokeOpacity={pathOpacity}
-        strokeLinecap="round"
+        strokeLinecap={isCircuit ? "butt" : "round"}
+        strokeLinejoin={isCircuit ? "miter" : "round"}
       />
       <path
         d={beam.pathD}
         strokeWidth={pathWidth}
         stroke={`url(#${id})`}
         strokeOpacity="1"
-        strokeLinecap="round"
+        strokeLinecap={isCircuit ? "butt" : "round"}
+        strokeLinejoin={isCircuit ? "miter" : "round"}
       />
+      {isCircuit && beam.pathD && (
+        <>
+          <circle
+            cx={beam.startX}
+            cy={beam.startY}
+            r={2.2}
+            fill="#1D1D1D"
+            stroke={pathColor}
+            strokeWidth={1.1}
+          />
+          <circle
+            cx={beam.endX}
+            cy={beam.endY}
+            r={2.2}
+            fill="#1D1D1D"
+            stroke={pathColor}
+            strokeWidth={1.1}
+          />
+        </>
+      )}
       <defs>
         <motion.linearGradient
           className="transform-gpu"

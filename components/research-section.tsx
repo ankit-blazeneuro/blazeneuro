@@ -104,7 +104,7 @@ export function ResearchSection({ className }: { className?: string }) {
     <section
       id="learn-more"
       aria-labelledby="research-heading"
-      className="w-full bg-zinc-50 py-20 text-foreground sm:py-28 lg:py-36 dark:bg-black"
+      className="w-full bg-zinc-50 pt-12 pb-20 text-foreground sm:pt-16 sm:pb-28 lg:pt-44 lg:pb-36 xl:pt-48 dark:bg-black"
     >
       <div className={cn("px-4 sm:px-6", className)}>
         {/* Top Row: Large upper-left headline + two small original-ratio panels upper-right */}

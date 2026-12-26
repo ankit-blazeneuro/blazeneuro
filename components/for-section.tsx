@@ -76,7 +76,7 @@ export function ForSection({ className }: { className?: string }) {
               description="Model sparse graphs, run reproducible studies, and inspect signal behavior cleanly."
               className="bg-[#EFEFEF] sm:translate-x-10 lg:translate-x-16"
             />
-            <div className="min-h-44 sm:min-h-52">
+            <div className="hidden min-h-44 sm:block sm:min-h-52">
               <svg
                 viewBox="0 0 320 208"
                 preserveAspectRatio="none"
@@ -93,7 +93,7 @@ export function ForSection({ className }: { className?: string }) {
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
-          <div className="grid min-h-44 grid-cols-2 grid-rows-2 gap-2.5 sm:min-h-52 sm:gap-3">
+          <div className="hidden min-h-44 grid-cols-2 grid-rows-2 gap-2.5 sm:grid sm:min-h-52 sm:gap-3">
             {SPLIT_BOX_COLORS.map((bgClass, index) => (
               <div
                 key={index}
@@ -107,7 +107,7 @@ export function ForSection({ className }: { className?: string }) {
             description="Ship deterministic inference pipelines with low-latency routing and compact footprints."
             className="bg-[#E5E5E5]"
           />
-          <div className="min-h-44 sm:min-h-52">
+          <div className="hidden min-h-44 sm:block sm:min-h-52">
             <svg
               viewBox="0 0 240 208"
               preserveAspectRatio="none"

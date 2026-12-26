@@ -1,9 +1,22 @@
 import { useId, type RefObject } from "react";
 
 export interface PoweredByBadgePinRefs {
+  top1?: RefObject<SVGRectElement | null>;
+  top2?: RefObject<SVGRectElement | null>;
+  top3?: RefObject<SVGRectElement | null>;
+  top4?: RefObject<SVGRectElement | null>;
+  top5?: RefObject<SVGRectElement | null>;
+  top6?: RefObject<SVGRectElement | null>;
   pin1?: RefObject<SVGRectElement | null>;
+  pin2?: RefObject<SVGRectElement | null>;
+  pin3?: RefObject<SVGRectElement | null>;
   pin4?: RefObject<SVGRectElement | null>;
+  pin5?: RefObject<SVGRectElement | null>;
   pin6?: RefObject<SVGRectElement | null>;
+  left1?: RefObject<SVGRectElement | null>;
+  left2?: RefObject<SVGRectElement | null>;
+  right1?: RefObject<SVGRectElement | null>;
+  right2?: RefObject<SVGRectElement | null>;
 }
 
 /** Hardware-style "PoweredBy" microchip SVG badge. */
@@ -28,12 +41,54 @@ export function PoweredByBadge({
       aria-label="PoweredBy"
       className={className}
     >
-      <rect x="55" width="8" height="14" rx="2" fill="#7A7A7A" />
-      <rect x="81" width="8" height="14" rx="2" fill="#7A7A7A" />
-      <rect x="107" width="8" height="14" rx="2" fill="#7A7A7A" />
-      <rect x="133" width="8" height="14" rx="2" fill="#7A7A7A" />
-      <rect x="159" width="8" height="14" rx="2" fill="#7A7A7A" />
-      <rect x="185" width="8" height="14" rx="2" fill="#7A7A7A" />
+      <rect
+        ref={pinRefs?.top1}
+        x="55"
+        width="8"
+        height="14"
+        rx="2"
+        fill="#7A7A7A"
+      />
+      <rect
+        ref={pinRefs?.top2}
+        x="81"
+        width="8"
+        height="14"
+        rx="2"
+        fill="#7A7A7A"
+      />
+      <rect
+        ref={pinRefs?.top3}
+        x="107"
+        width="8"
+        height="14"
+        rx="2"
+        fill="#7A7A7A"
+      />
+      <rect
+        ref={pinRefs?.top4}
+        x="133"
+        width="8"
+        height="14"
+        rx="2"
+        fill="#7A7A7A"
+      />
+      <rect
+        ref={pinRefs?.top5}
+        x="159"
+        width="8"
+        height="14"
+        rx="2"
+        fill="#7A7A7A"
+      />
+      <rect
+        ref={pinRefs?.top6}
+        x="185"
+        width="8"
+        height="14"
+        rx="2"
+        fill="#7A7A7A"
+      />
       <rect
         ref={pinRefs?.pin1}
         x="59"
@@ -43,8 +98,24 @@ export function PoweredByBadge({
         rx="2"
         fill="#7A7A7A"
       />
-      <rect x="85" y="98" width="8" height="14" rx="2" fill="#7A7A7A" />
-      <rect x="111" y="98" width="8" height="14" rx="2" fill="#7A7A7A" />
+      <rect
+        ref={pinRefs?.pin2}
+        x="85"
+        y="98"
+        width="8"
+        height="14"
+        rx="2"
+        fill="#7A7A7A"
+      />
+      <rect
+        ref={pinRefs?.pin3}
+        x="111"
+        y="98"
+        width="8"
+        height="14"
+        rx="2"
+        fill="#7A7A7A"
+      />
       <rect
         ref={pinRefs?.pin4}
         x="137"
@@ -54,7 +125,15 @@ export function PoweredByBadge({
         rx="2"
         fill="#7A7A7A"
       />
-      <rect x="163" y="98" width="8" height="14" rx="2" fill="#7A7A7A" />
+      <rect
+        ref={pinRefs?.pin5}
+        x="163"
+        y="98"
+        width="8"
+        height="14"
+        rx="2"
+        fill="#7A7A7A"
+      />
       <rect
         ref={pinRefs?.pin6}
         x="189"
@@ -64,10 +143,42 @@ export function PoweredByBadge({
         rx="2"
         fill="#7A7A7A"
       />
-      <rect x="3" y="39" width="14" height="8" rx="2" fill="#7A7A7A" />
-      <rect x="3" y="64" width="14" height="8" rx="2" fill="#7A7A7A" />
-      <rect x="244" y="39" width="14" height="8" rx="2" fill="#7A7A7A" />
-      <rect x="244" y="64" width="14" height="8" rx="2" fill="#7A7A7A" />
+      <rect
+        ref={pinRefs?.left1}
+        x="3"
+        y="39"
+        width="14"
+        height="8"
+        rx="2"
+        fill="#7A7A7A"
+      />
+      <rect
+        ref={pinRefs?.left2}
+        x="3"
+        y="64"
+        width="14"
+        height="8"
+        rx="2"
+        fill="#7A7A7A"
+      />
+      <rect
+        ref={pinRefs?.right1}
+        x="244"
+        y="39"
+        width="14"
+        height="8"
+        rx="2"
+        fill="#7A7A7A"
+      />
+      <rect
+        ref={pinRefs?.right2}
+        x="244"
+        y="64"
+        width="14"
+        height="8"
+        rx="2"
+        fill="#7A7A7A"
+      />
       <g filter={`url(#${filterId})`}>
         <rect
           x="16.5"
