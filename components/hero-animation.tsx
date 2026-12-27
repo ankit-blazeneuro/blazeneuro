@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef } from "react";
 import { useTheme } from "next-themes";
+import { HeroMorphText } from "@/components/hero-morph-text";
 import { computeHeroCutoutMetrics } from "@/lib/hero-geometry";
 import { cn } from "@/lib/utils";
 
@@ -232,7 +233,13 @@ function buildBinaryClusters(
 }
 
 /** Responsive, lightweight animated monochrome binary matrix clipped to the notched hero silhouette. */
-export function HeroAnimation({ className }: { className?: string }) {
+export function HeroAnimation({
+  className,
+  morphClassName,
+}: {
+  className?: string;
+  morphClassName?: string;
+}) {
   const rawId = useId();
   const clipId = `hero-anim-clip-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const containerRef = useRef<HTMLDivElement>(null);
@@ -525,6 +532,7 @@ export function HeroAnimation({ className }: { className?: string }) {
         className="pointer-events-none absolute inset-0 block size-full"
         aria-hidden="true"
       />
+      {morphClassName && <HeroMorphText className={morphClassName} />}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { MenuIcon } from "lucide-react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -18,19 +18,53 @@ import { cn } from "@/lib/utils";
 
 /** Responsive top navigation bar built with shadcn/ui components. */
 export function Navbar({ className }: { className?: string }) {
+  const headerRef = useRef<HTMLElement>(null);
+  const [inHero, setInHero] = useState(true);
+
+  useEffect(() => {
+    const updateHeroState = () => {
+      if (window.innerWidth >= 640) {
+        setInHero(false);
+        return;
+      }
+      const hero = document.getElementById("hero-section");
+      const header = headerRef.current;
+      if (!hero || !header) {
+        setInHero(false);
+        return;
+      }
+      const heroRect = hero.getBoundingClientRect();
+      const headerRect = header.getBoundingClientRect();
+      setInHero(heroRect.bottom > headerRect.bottom);
+    };
+
+    updateHeroState();
+    window.addEventListener("scroll", updateHeroState, { passive: true });
+    window.addEventListener("resize", updateHeroState, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateHeroState);
+      window.removeEventListener("resize", updateHeroState);
+    };
+  }, []);
+
   return (
     <header
+      ref={headerRef}
       className={cn(
-        "sticky top-4 z-40 mx-auto mt-4 w-[calc(100%-2rem)] max-w-6xl rounded-full border border-border bg-background/50 px-4 shadow-none backdrop-blur-md dark:shadow-sm sm:w-[calc(100%-3rem)] sm:px-6",
+        "sticky top-4 z-40 mx-auto mt-4 w-[calc(100%-2rem)] max-w-6xl rounded-full border border-border bg-background/50 px-4 shadow-none backdrop-blur-md transition-colors duration-200 dark:shadow-sm sm:w-[calc(100%-3rem)] sm:px-6",
+        inHero && "max-sm:border-white/15 max-sm:bg-black/45 max-sm:text-white",
         className
       )}
     >
       <div className="flex h-14 items-center justify-between">
         <Link
           href="/"
-          className="font-heading flex items-center gap-2 text-lg font-semibold tracking-tight text-foreground"
+          className={cn(
+            "font-heading flex items-center gap-2 text-lg font-semibold tracking-tight text-foreground transition-colors duration-200",
+            inHero && "max-sm:text-white"
+          )}
         >
-          <BrandMark />
+          <BrandMark className={inHero ? "max-sm:text-white" : undefined} />
           <span>BlazeNeuro</span>
         </Link>
 
@@ -51,19 +85,55 @@ export function Navbar({ className }: { className?: string }) {
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle
+            className={
+              inHero
+                ? "max-sm:text-white max-sm:hover:bg-white/10 max-sm:hover:text-white"
+                : undefined
+            }
+          />
           <Sheet>
             <SheetTrigger
               render={
                 <Button
-                  variant="outline"
+                  variant="ghost"
                   size="icon"
+                  className={cn(
+                    "border-0 bg-transparent dark:bg-transparent",
+                    inHero &&
+                      "max-sm:text-white max-sm:hover:bg-white/10 max-sm:hover:text-white"
+                  )}
                   aria-label="Open navigation menu"
                 />
               }
             >
-              <MenuIcon className="size-5" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                className="size-5"
+                aria-hidden="true"
+              >
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="1.5"
+                  d="M4 9h16M4 15h10"
+                />
+              </svg>
             </SheetTrigger>
-            <SheetContent side="right" className="w-72">
+            <SheetContent
+              side="right"
+              className={cn(
+                "w-72",
+                inHero && "dark border-white/15 bg-neutral-950 text-white"
+              )}
+            >
               <SheetHeader>
                 <SheetTitle>BlazeNeuro</SheetTitle>
               </SheetHeader>
@@ -99,7 +169,6 @@ export function Navbar({ className }: { className?: string }) {
               </div>
             </SheetContent>
           </Sheet>
-          <ThemeToggle />
         </div>
       </div>
     </header>
