@@ -65,7 +65,7 @@ export function Navbar({ className }: { className?: string }) {
           )}
         >
           <BrandMark className={inHero ? "max-sm:text-white" : undefined} />
-          <span>BlazeNeuro</span>
+          <span className="tracking-[0.12em] uppercase">BlazeNeuro</span>
         </Link>
 
         <div className="hidden items-center gap-2 md:flex">
@@ -135,7 +135,9 @@ export function Navbar({ className }: { className?: string }) {
               )}
             >
               <SheetHeader>
-                <SheetTitle>BlazeNeuro</SheetTitle>
+                <SheetTitle className="tracking-[0.12em] uppercase">
+                  BlazeNeuro
+                </SheetTitle>
               </SheetHeader>
               <div className="flex flex-col gap-2 px-4">
                 <SheetClose
