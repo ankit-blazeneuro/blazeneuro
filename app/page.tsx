@@ -64,7 +64,7 @@ export default function Home() {
                 morphClassName="absolute inset-0"
               />
               <div className="flex shrink-0 items-center justify-center">
-                <span className="font-heading text-lg font-semibold tracking-[0.14em] whitespace-nowrap text-white/90 uppercase sm:text-2xl sm:tracking-[0.12em] sm:text-foreground sm:[writing-mode:vertical-rl] xl:text-3xl">
+                <span className="font-heading text-base font-semibold tracking-[0.36em] whitespace-nowrap text-white/90 uppercase sm:text-2xl sm:tracking-[0.28em] sm:text-foreground sm:[writing-mode:vertical-rl] xl:text-3xl">
                   Connecting Neurons
                 </span>
               </div>
